@@ -2,6 +2,7 @@ import { useState } from "react";
 import PageLayout from "../PageLayout";
 import projects, { Project } from "../../data/projects";
 import SectionSubtitle from "../../components/SectionSubtitle";
+import RadioTuner from "./RadioTuner";
 
 function ProjectLinks({ project }: { project: Project }) {
   return (
@@ -76,7 +77,9 @@ export default function Projects() {
             <ProjectLinks project={lead} />
           </div>
         </div>
-        {lead.image ? (
+        {lead.visual === "tuner" ? (
+          <RadioTuner />
+        ) : lead.image ? (
           <img src={lead.image} alt="" className="w-full" />
         ) : null}
       </article>

@@ -8,9 +8,25 @@ export interface Project {
   source: string | null;
   demo: string | null;
   image: string;
+  visual?: "tuner";
 }
 
 const projects: Project[] = [
+  {
+    year: 2025,
+    name: "Radio software at Dell",
+    tags: ["Embedded", "Drivers", "Radio"],
+    summary:
+      "Software for Dell's radio products: drivers and services that keep the hardware working in wireless systems.",
+    desc: [
+      "At Dell I produce and maintain software for radio products used in wireless communication systems. The work is drivers and services that control the radio hardware, designed, written, and tested with the hardware and systems teams so the products stay reliable.",
+    ],
+    tech: ["Drivers", "Services", "Radio systems"],
+    source: "",
+    demo: "",
+    image: "",
+    visual: "tuner",
+  },
   {
     year: 2024,
     name: "Amazon Internal Service for Redriving Accounting Workflows",

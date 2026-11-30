@@ -29,14 +29,20 @@ export default function HeroText({ className = "" }: HeroTextProps) {
 
       <FadeInText delay={0.24}>
         <p className="mt-8 text-base sm:text-lg leading-relaxed text-mist max-w-md">
-        Software engineer based in Toronto. I like getting into how systems work, spotting where they can go wrong, and helping people use new technology carefully. Lately I've also been diving into music, composing, and cinematography, and seeing how that all intersects with tech.
+          Toronto-based software engineer with a biology brain. I build backend systems and (lately) AI tools and I'm at my best untangling the hard bugs and
+          making new technology reliable enough to depend on. Off-screen you'll
+          find me at on the soccer field or at my dojo, or buried in a good book
+          on a lazy day.
         </p>
       </FadeInText>
 
       <FadeInText delay={0.36}>
         <p className="mt-6 font-display italic text-2xl text-ink min-h-[2rem]">
           I am{" "}
-          <TypingLabel wordClassName="text-clay not-italic" words={TYPING_TEXTS} />
+          <TypingLabel
+            wordClassName="text-clay not-italic"
+            words={TYPING_TEXTS}
+          />
         </p>
       </FadeInText>
 

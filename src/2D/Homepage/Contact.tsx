@@ -23,7 +23,7 @@ export default function Contact() {
   return (
     <PageLayout label="Contact" title="Get in touch" divId="contact-div" icon={null}>
       <SectionSubtitle>
-        I’m based in Ottawa and open to software roles, collaborations, and
+        I’m based in Toronto and open to software roles, collaborations, and
         problems worth getting specific about.
       </SectionSubtitle>
 
