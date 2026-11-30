@@ -21,7 +21,7 @@ export default function Home() {
         <div className="w-full max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] gap-6 items-center">
           <HeroText />
           <img
-            src="/images/chloe_mat.png"
+            src="/images/chloe_mat_cats.png"
             alt="Illustration of Chloe at a laptop, with a DJ deck, a dog, and bamboo"
             className="ink-print w-full max-w-lg mx-auto lg:max-w-none select-none"
           />
