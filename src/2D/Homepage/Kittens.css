@@ -1,0 +1,58 @@
+.kitten-cameo {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.kitten-hit {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.kitten-cameo.is-speaking {
+  z-index: 3;
+}
+
+.kitten-hit:focus {
+  outline: none;
+}
+
+.kitten-hit:focus-visible {
+  outline: 1px solid #8c4a34;
+  outline-offset: 3px;
+}
+
+.kitten-bubble {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  width: max-content;
+  max-width: 12rem;
+  transform: translateX(-50%);
+  padding: 0.4rem 0.7rem 0.45rem;
+  background: #f3efe7;
+  border: 1px solid #d9d0c3;
+  color: #241f1b;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.15;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.kitten-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--tail-at, 50%);
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: #d9d0c3;
+}
