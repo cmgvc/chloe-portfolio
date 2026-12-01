@@ -445,7 +445,7 @@ export default function RadioTuner() {
   };
 
   return (
-    <div className="bg-sand/80 px-4 py-4 sm:px-5 select-none">
+    <div id="radio-tuner" className="bg-sand/80 px-4 py-4 sm:px-5 select-none">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-[11px] uppercase tracking-[0.22em] text-clay">
           Receiver

@@ -1,5 +1,5 @@
 export interface Project {
-  year: number;
+  year: number | string;
   name: string;
   tags: string[];
   summary: string;
@@ -13,7 +13,7 @@ export interface Project {
 
 const projects: Project[] = [
   {
-    year: 2025,
+    year: 'Spring 2025 - Present',
     name: "Radio software at Dell",
     tags: ["Embedded", "Drivers", "Radio"],
     summary:
