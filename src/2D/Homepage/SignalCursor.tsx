@@ -349,7 +349,7 @@ export default function SignalCursor() {
       if (disabled) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
-      if (target.closest("a, button, [role='link'], [role='button']")) return;
+      if (target.closest("a, button, input, [role='link'], [role='button'], [data-terminal]")) return;
       emitPing({ x: event.clientX, y: event.clientY });
     };
 

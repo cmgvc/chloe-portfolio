@@ -24,6 +24,11 @@ function Portrait() {
   );
 }
 
+export const ABOUT_PARAGRAPHS = [
+  "These days I'm at Dell writing the software behind the radios that keep your phone connected. Before that I was at Amazon building tools that let a finance team rescue workflows when they failed. I started at McGill in science, studying anatomy and cell biology, then got pulled into software and picked it up as a co-major. Turns out I like figuring out how systems work whether they are cells or code.",
+  "Outside of that I mix music, swim, practice yoga, and read more than is reasonable.",
+];
+
 const FOCUSES = [
   {
     title: "Backend engineering",
@@ -145,16 +150,11 @@ export default function About() {
       <div className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(220px,0.7fr)] gap-12 lg:gap-20 items-start w-full text-left">
         <div>
           <FadeInText>
-            <p className="text-ink/90 leading-relaxed">
-              These days I'm at Dell writing the software behind the radios that keep your phone connected. Before that I was at Amazon building tools that let a finance team rescue workflows when they failed. I started at McGill in science, studying anatomy and cell biology, then got pulled into software and picked it up as a co-major. Turns out I like figuring out how systems work whether they are cells or code.
-            </p>
+            <p className="text-ink/90 leading-relaxed">{ABOUT_PARAGRAPHS[0]}</p>
           </FadeInText>
 
           <FadeInText delay={0.1}>
-            <p className="mt-4 text-mist leading-relaxed">
-              Outside of that I mix music, swim, practice yoga, and read more
-              than is reasonable.
-            </p>
+            <p className="mt-4 text-mist leading-relaxed">{ABOUT_PARAGRAPHS[1]}</p>
           </FadeInText>
 
           <ul className={`${reduce ? "mt-10" : "mt-6"} border-t border-line`}>

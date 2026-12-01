@@ -1,7 +1,7 @@
 import PageLayout from "../PageLayout";
 import SectionSubtitle from "../../components/SectionSubtitle";
 
-const CONTACT_LINKS = [
+export const CONTACT_LINKS = [
   {
     label: "Email",
     value: "chloe.gavv@gmail.com",

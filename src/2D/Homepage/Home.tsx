@@ -1,5 +1,6 @@
 import HeroText from "../../components/HeroText";
 import Kittens from "./Kittens";
+import MatTerminal from "./MatTerminal";
 import SignalCursor from "./SignalCursor";
 
 const SCROLL_TEXT = "昔々、ずっと昔に灰燼に帰した土地に、王国を愛する若い王女が住んでいました";
@@ -31,6 +32,7 @@ export default function Home() {
             />
             <span className="ink-print-fill" aria-hidden="true" />
             <Kittens />
+            <MatTerminal />
           </div>
         </div>
       </div>
