@@ -42,9 +42,9 @@ export default function PageLayout({
 
   if (pin) {
     return (
-      <section id={divId} className="border-t border-line">
+      <section id={divId} className="border-t border-line pb-28">
         <div ref={pin.sectionRef}>
-          <div className="sticky top-16 h-[calc(100dvh-4rem)] overflow-hidden">
+          <div className="sticky top-16 h-[calc(100dvh-4rem)]">
             <div
               ref={pin.frameRef}
               className="max-w-6xl mx-auto px-6 sm:px-10 lg:pl-24 lg:pr-16 pt-8 pb-6"

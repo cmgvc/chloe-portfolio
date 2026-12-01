@@ -136,7 +136,7 @@ export default function About() {
       pin={reduce ? undefined : { sectionRef, frameRef }}
       after={
         reduce ? undefined : (
-          <div className="lg:hidden px-6 pb-20">
+          <div className="lg:hidden px-6 pt-8">
             <Portrait />
           </div>
         )
