@@ -58,6 +58,19 @@ export default function About() {
     setActive(index);
   };
 
+  const jumpTo = (index: number) => {
+    const section = sectionRef.current;
+    if (!section || reduce) {
+      select(index);
+      return;
+    }
+    const step = Math.round(window.innerHeight * STEP_VIEWPORTS);
+    const start = section.getBoundingClientRect().top + window.scrollY;
+    const top = start + step * index + Math.round(step * 0.15);
+    select(index);
+    window.scrollTo({ top, behavior: "instant" });
+  };
+
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onChange = () => setReduce(media.matches);
@@ -160,7 +173,7 @@ export default function About() {
                         if (!pinnedRef.current) select(i);
                       }}
                       onFocus={() => select(i)}
-                      onClick={() => select(i)}
+                      onClick={() => jumpTo(i)}
                       className={`w-full text-left ${reduce ? "py-5" : "py-3"} pl-4 border-l-2 transition-colors duration-300 ${on
                         ? "border-clay bg-sand/50"
                         : "border-transparent hover:bg-sand/30"
