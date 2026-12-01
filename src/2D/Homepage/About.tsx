@@ -48,7 +48,7 @@ export default function About() {
   const [reduce, setReduce] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(0);
   const pinnedRef = useRef(false);

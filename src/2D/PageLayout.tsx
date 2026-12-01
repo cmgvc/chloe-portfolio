@@ -8,7 +8,7 @@ interface PageLayoutProps {
   maxW?: string;
   i?: number;
   pin?: {
-    sectionRef: Ref<HTMLElement>;
+    sectionRef: Ref<HTMLDivElement>;
     frameRef: Ref<HTMLDivElement>;
   };
   after?: ReactNode;
