@@ -24,6 +24,11 @@ const PLACES: Record<Dir, { id: string; prompt: string }> = {
   contact: { id: "contact-div", prompt: "~/contact" },
 };
 
+const FINGERS = [
+  { src: "/images/masks/mat-finger-c.png", origin: "67.86% 73.79%" },
+  { src: "/images/masks/mat-finger-b.png", origin: "69.44% 75.68%" },
+];
+
 const COMMANDS = ["whoami", "cd", "ls", "cat", "help", "clear"];
 const DIRS: Dir[] = ["home", "about", "projects", "career", "contact"];
 
@@ -255,6 +260,7 @@ export default function MatTerminal() {
   const historyAt = useRef(-1);
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [tap, setTap] = useState({ index: -1, id: 0 });
   const cwdRef = useRef(cwd);
   cwdRef.current = cwd;
 
@@ -312,6 +318,14 @@ export default function MatTerminal() {
     setDraft(items[index]);
   };
 
+  const playFinger = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setTap((current) => ({
+      index: current.id % FINGERS.length,
+      id: current.id + 1,
+    }));
+  };
+
   const onTab = () => {
     const result = complete(draft, cwdRef.current);
     historyAt.current = -1;
@@ -339,6 +353,34 @@ export default function MatTerminal() {
         className="absolute z-10 cursor-pointer focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-clay"
         style={{ left: "44.6%", top: "58%", width: "19.6%", height: "20.4%" }}
       />
+      {FINGERS.map((finger, index) => (
+        <span key={finger.src}>
+          <span
+            className="mat-finger-cover"
+            style={{
+              WebkitMaskImage: `url("${finger.src}")`,
+              maskImage: `url("${finger.src}")`,
+            }}
+          />
+          <span
+            key={tap.index === index ? tap.id : finger.src}
+            className="mat-finger"
+            style={{
+              transformOrigin: finger.origin,
+              animation: tap.index === index ? "mat-finger-tap 220ms ease-out" : undefined,
+            }}
+          >
+            <img src={finger.src} alt="" className="ink-print" />
+            <span
+              className="mat-finger-fill"
+              style={{
+                WebkitMaskImage: `url("${finger.src}")`,
+                maskImage: `url("${finger.src}")`,
+              }}
+            />
+          </span>
+        </span>
+      ))}
       {hint && !open ? (
         <span
           className="kitten-bubble z-20"
@@ -406,6 +448,12 @@ export default function MatTerminal() {
                   setDraft(event.target.value);
                 }}
                 onKeyDown={(event) => {
+                  const typing =
+                    !event.metaKey &&
+                    !event.ctrlKey &&
+                    !event.altKey &&
+                    (event.key.length === 1 || event.key === "Backspace" || event.key === "Enter");
+                  if (typing) playFinger();
                   if (event.key === "ArrowUp") {
                     event.preventDefault();
                     recall(-1);

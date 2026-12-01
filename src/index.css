@@ -111,6 +111,58 @@ html[data-theme="night"] .ink-print-fill {
   mask-size: 100% 100%;
 }
 
+.mat-finger,
+.mat-finger-cover {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mat-finger-cover {
+  z-index: 4;
+  background: rgb(var(--paper));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.mat-finger {
+  z-index: 5;
+}
+
+.mat-finger img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mat-finger-fill {
+  display: none;
+}
+
+html[data-theme="night"] .mat-finger-fill {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--ink));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+@keyframes mat-finger-tap {
+  0% { transform: rotate(0deg); }
+  38% { transform: rotate(24deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mat-finger { animation: none !important; }
+}
+
 .shelf-row {
   scrollbar-width: none;
 }
