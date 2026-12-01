@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 
 const WORDS_AT_MS = 2700;
 const HOLD_MS = 5600;
-const INK = "#241F1B";
 const GREETING = "welcome to my studio";
 
 function wavePath(y: number, amp: number, step: number) {
@@ -101,7 +100,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
                 <path
                   d={wavePath(line.y, line.amp, line.step)}
                   pathLength={1}
-                  stroke={INK}
+                  stroke="currentColor"
                   strokeWidth={line.width}
                   className="intro-stroke"
                   style={{

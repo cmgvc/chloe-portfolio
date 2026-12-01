@@ -71,6 +71,22 @@ const START_TUNE = 0.62 / BANDS.length;
 
 const INK = "#241F1B";
 const CLAY = "#8C4A34";
+
+function paint() {
+  const style = getComputedStyle(document.documentElement);
+  const channel = (name: string, fallback: string) => {
+    const raw = style.getPropertyValue(name).trim();
+    return raw ? `rgb(${raw})` : fallback;
+  };
+  const inkRaw = style.getPropertyValue("--ink").trim();
+  const ink = channel("--ink", INK);
+  const clay = channel("--clay", CLAY);
+  return {
+    ink,
+    clay,
+    inkSoft: inkRaw ? `rgb(${inkRaw} / 0.5)` : "rgba(36, 31, 27, 0.5)",
+  };
+}
 const MAX_DPR = 2;
 
 type Reading = {
@@ -271,6 +287,7 @@ export default function RadioTuner() {
       const height = cssHeight;
 
       ctx.clearRect(0, 0, width, height);
+      const colors = paint();
 
       const gap = 2;
       const count = Math.max(42, Math.min(78, Math.floor(width / 6)));
@@ -285,12 +302,12 @@ export default function RadioTuner() {
         const peak = strength * gauss;
         const mag = Math.min(0.98, floor * (1 - peak * 0.9) + peak * 1.15);
         const barH = Math.max(1, mag * (height - 2));
-        ctx.fillStyle = peak > 0.08 ? CLAY : "rgba(36, 31, 27, 0.5)";
+        ctx.fillStyle = peak > 0.08 ? colors.clay : colors.inkSoft;
         ctx.fillRect(i * (barW + gap), height - barH, Math.max(1, barW), barH);
       }
 
       const cursor = reading.local * width;
-      ctx.strokeStyle = locked ? CLAY : INK;
+      ctx.strokeStyle = locked ? colors.clay : colors.ink;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(cursor + 0.5, 0);

@@ -28,6 +28,72 @@
   outline-offset: 3px;
 }
 
+.kitten-night {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.kitten-veil,
+.kitten-pose,
+.kitten-pose-body,
+.kitten-pose-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kitten-veil,
+.kitten-pose,
+.kitten-pose-lines {
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+.kitten-veil,
+.kitten-pose-body {
+  background: rgb(var(--paper));
+}
+
+.kitten-veil-romeo,
+.kitten-pose-awake {
+  -webkit-mask-image: url("/images/masks/romeo.png");
+  mask-image: url("/images/masks/romeo.png");
+}
+
+.kitten-veil-miko,
+.kitten-pose-sleep {
+  -webkit-mask-image: url("/images/masks/miko.png?v=2");
+  mask-image: url("/images/masks/miko.png?v=2");
+}
+
+.kitten-pose-sleep {
+  transform: translate(-66.4%, 0.55%);
+}
+
+.kitten-pose-awake {
+  transform: translate(69.23%, 0.18%);
+}
+
+.kitten-pose-lines {
+  background: url("/images/chloe_mat_cats.png") 0 0 / 100% 100% no-repeat;
+  filter: grayscale(1) contrast(1.2) brightness(1.55);
+  mix-blend-mode: screen;
+}
+
+.kitten-pose-sleep .kitten-pose-lines {
+  -webkit-mask-image: url("/images/masks/miko-lines.png?v=2");
+  mask-image: url("/images/masks/miko-lines.png?v=2");
+}
+
+.kitten-pose-awake .kitten-pose-lines {
+  -webkit-mask-image: url("/images/masks/romeo-lines.png");
+  mask-image: url("/images/masks/romeo-lines.png");
+}
+
 .kitten-bubble {
   position: absolute;
   left: 50%;
@@ -36,9 +102,9 @@
   max-width: 12rem;
   transform: translateX(-50%);
   padding: 0.4rem 0.7rem 0.45rem;
-  background: #f3efe7;
-  border: 1px solid #d9d0c3;
-  color: #241f1b;
+  background: rgb(var(--paper));
+  border: 1px solid rgb(var(--line));
+  color: rgb(var(--ink));
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
   font-size: 1.05rem;
@@ -54,5 +120,5 @@
   left: var(--tail-at, 50%);
   transform: translateX(-50%);
   border: 6px solid transparent;
-  border-top-color: #d9d0c3;
+  border-top-color: rgb(var(--line));
 }

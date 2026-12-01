@@ -32,6 +32,20 @@
 		<title>Chloe Gavrilovic</title>
 		<script>
 			if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+			try {
+				var saved = localStorage.getItem("cg-theme");
+				var night = saved === "night";
+				if (saved !== "day" && saved !== "night") {
+					var hour = new Intl.DateTimeFormat("en-US", {
+						timeZone: "America/Toronto",
+						hour: "numeric",
+						hourCycle: "h23",
+					}).format(new Date());
+					var h = parseInt(hour, 10);
+					night = h < 6 || h >= 21;
+				}
+				document.documentElement.dataset.theme = night ? "night" : "day";
+			} catch (e) {}
 		</script>
 
 		<!-- SEO Meta Tags -->

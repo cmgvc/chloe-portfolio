@@ -58,6 +58,22 @@
   animation: tower-beacon 1s ease-in-out infinite;
 }
 
+.cell-tower .tower-lamp {
+  fill: #c48a70;
+  stroke: none;
+  fill-opacity: 0;
+}
+
+.cell-tower.is-night .beacon-light,
+.cell-tower.is-night .tower-lamp {
+  fill-opacity: 1;
+  animation: tower-beacon 2.6s ease-in-out infinite;
+}
+
+.cell-tower.is-night .tower-lamp-late {
+  animation-delay: 0.9s;
+}
+
 .cell-tower-tooltip {
   position: absolute;
   right: calc(100% + 0.7rem);
@@ -100,8 +116,10 @@
   }
 
   .cell-tower.is-lit .beacon-light,
-  .cell-tower.is-replying .beacon-light {
+  .cell-tower.is-replying .beacon-light,
+  .cell-tower.is-night .beacon-light,
+  .cell-tower.is-night .tower-lamp {
     animation: none;
-    fill-opacity: 1;
+    fill-opacity: 0.9;
   }
 }

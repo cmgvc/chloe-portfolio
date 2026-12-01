@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import scrollTo from "../utils/scrollTo";
+import ThemeToggle from "./ThemeToggle";
 
 const LINKS = [
   { id: "about", label: "About" },
@@ -72,24 +73,27 @@ export default function Nav() {
           C.G.
         </button>
 
-        <ul className="hidden md:flex items-center gap-8">
-          {LINKS.map((link) => {
-            const active =
-              activeDiv === `${link.id}-div` ||
-              activeDiv === `${link.id}-div-header`;
-            return (
-              <li key={link.id}>
-                <button
-                  type="button"
-                  onClick={() => scrollTo(`${link.id}-div`)}
-                  className={linkClass(active)}
-                >
-                  {link.label}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="flex items-center gap-8">
+          <ul className="hidden md:flex items-center gap-8">
+            {LINKS.map((link) => {
+              const active =
+                activeDiv === `${link.id}-div` ||
+                activeDiv === `${link.id}-div-header`;
+              return (
+                <li key={link.id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollTo(`${link.id}-div`)}
+                    className={linkClass(active)}
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <ThemeToggle />
+        </div>
       </div>
 
       <ul className="md:hidden flex justify-between px-6 pb-3">

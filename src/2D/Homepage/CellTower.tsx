@@ -8,6 +8,7 @@ import {
   TOWER_HREF,
 } from "./signalBus";
 import "./CellTower.css";
+import { useTheme } from "../../theme/Theme";
 
 const REPLY_MS = 900;
 
@@ -15,6 +16,7 @@ export default function CellTower() {
   const antennaRef = useRef<SVGCircleElement>(null);
   const [lit, setLit] = useState(false);
   const [replying, setReplying] = useState(false);
+  const { night } = useTheme();
 
   useEffect(() => {
     const handle = {
@@ -43,9 +45,9 @@ export default function CellTower() {
     };
   }, []);
 
-  const className = `cell-tower${lit ? " is-lit" : ""}${
+  const className = `cell-tower text-ink${lit ? " is-lit" : ""}${
     replying ? " is-replying" : ""
-  }`;
+  }${night ? " is-night" : ""}`;
 
   return (
     <div className="cell-tower-slot">
@@ -67,7 +69,7 @@ export default function CellTower() {
           viewBox="0 0 100 206"
           aria-hidden="true"
           fill="none"
-          stroke="#241F1B"
+          stroke="currentColor"
           strokeWidth="1.05"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -137,6 +139,8 @@ export default function CellTower() {
             <path d="M72.4 33.5 L82.6 35.2" transform="rotate(9 77.75 35)" />
             <path d="M72.2 37.5 L82.4 39.2" transform="rotate(9 77.75 35)" />
           </g>
+          <circle className="tower-lamp" cx="22" cy="34" r="1.7" />
+          <circle className="tower-lamp tower-lamp-late" cx="78" cy="34" r="1.7" />
           <circle
             ref={antennaRef}
             id="cell-tower-antenna"

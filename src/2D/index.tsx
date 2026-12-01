@@ -9,6 +9,7 @@ import Projects from "./Homepage/Projects";
 import Journey from "./Homepage/Journey";
 import Contact from "./Homepage/Contact";
 import CellTower from "./Homepage/CellTower";
+import { ThemeProvider } from "../theme/Theme";
 import Beyond from "./BeyondPage/Beyond";
 import Books from "./BeyondPage/Books";
 import Travel from "./BeyondPage/Travel";
@@ -38,6 +39,7 @@ export default function Website2D() {
   }, []);
 
   return (
+    <ThemeProvider>
     <div className="relative">
       <Canvas
         className="fixed inset-0 !pointer-events-none"
@@ -79,5 +81,6 @@ export default function Website2D() {
         </main>
       )}
     </div>
+    </ThemeProvider>
   );
 }

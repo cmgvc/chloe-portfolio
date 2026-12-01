@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import "./SignalCursor.css";
+import { cssColor } from "../../theme/Theme";
 import {
   emitPing,
   emitTowerReply,
@@ -120,19 +121,26 @@ export default function SignalCursor() {
     const packets: Packet[] = [];
     const ripples: Ripple[] = [];
 
+    const quiet = () => {
+      pulse = null;
+      packets.length = 0;
+      ripples.length = 0;
+      handshakeFade = 0;
+      pointerInside = false;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stop();
+    };
+
+    const syncCanvas = () => {
+      const hide = disabled;
+      canvas.style.display = hide ? "none" : "";
+      if (hide) quiet();
+    };
+
     const setDisabled = (next: boolean) => {
       disabled = next;
-      canvas.style.display = disabled ? "none" : "";
-      if (disabled) {
-        pulse = null;
-        packets.length = 0;
-        ripples.length = 0;
-        handshakeFade = 0;
-        pointerInside = false;
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        stop();
-      }
+      syncCanvas();
     };
 
     const resize = () => {
@@ -168,7 +176,7 @@ export default function SignalCursor() {
         PULSE_MIN_RADIUS +
         (PULSE_MAX_RADIUS - PULSE_MIN_RADIUS) * easeInOut(t);
       ctx.lineCap = "round";
-      ctx.strokeStyle = PULSE_COLOR;
+      ctx.strokeStyle = cssColor("--clay", PULSE_COLOR);
       ctx.lineWidth = PULSE_LINE_WIDTH;
       ctx.globalAlpha = PULSE_OPACITY * Math.sin(t * Math.PI) * boost;
       ctx.beginPath();
@@ -180,7 +188,7 @@ export default function SignalCursor() {
     const drawHandshake = (antenna: AntennaPoint, fade: number) => {
       if (fade <= 0.01) return;
       ctx.lineCap = "round";
-      ctx.strokeStyle = HANDSHAKE_COLOR;
+      ctx.strokeStyle = cssColor("--ink", HANDSHAKE_COLOR);
       ctx.lineWidth = 1;
       ctx.globalAlpha = HANDSHAKE_OPACITY * fade;
       ctx.setLineDash([3, 4]);
@@ -196,8 +204,9 @@ export default function SignalCursor() {
 
     const drawPackets = (now: number) => {
       ctx.lineCap = "round";
-      ctx.fillStyle = PING_COLOR;
-      ctx.strokeStyle = PING_COLOR;
+      const ping = cssColor("--clay", PING_COLOR);
+      ctx.fillStyle = ping;
+      ctx.strokeStyle = ping;
       ctx.lineWidth = 1.2;
 
       for (let i = packets.length - 1; i >= 0; i--) {
@@ -224,7 +233,7 @@ export default function SignalCursor() {
 
     const drawRipples = (now: number) => {
       ctx.lineCap = "round";
-      ctx.strokeStyle = PING_COLOR;
+      ctx.strokeStyle = cssColor("--clay", PING_COLOR);
       ctx.lineWidth = 1.1;
 
       for (let i = ripples.length - 1; i >= 0; i--) {
