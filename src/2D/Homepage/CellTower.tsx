@@ -6,7 +6,6 @@ import {
   unregisterTower,
   TOWER_ARIA_LABEL,
   TOWER_HREF,
-  TOWER_TOOLTIP,
 } from "./signalBus";
 import "./CellTower.css";
 
