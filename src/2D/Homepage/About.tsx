@@ -1,7 +1,6 @@
 import { useState } from "react";
 import PageLayout from "../PageLayout";
 import FadeInText from "../../components/FadeIn";
-import SectionSubtitle from "../../components/SectionSubtitle";
 
 const FOCUSES = [
   {
@@ -27,21 +26,11 @@ export default function About() {
 
   return (
     <PageLayout label="About" title="What I do" divId="about-div" icon={null}>
-      <SectionSubtitle>
-        Software for products that ship, with a standing interest in the layer
-        underneath — including the kernel.
-      </SectionSubtitle>
-
-      <div className="mt-12 grid lg:grid-cols-[minmax(0,1.3fr)_minmax(220px,0.7fr)] gap-12 lg:gap-20 items-start w-full text-left">
+      <div className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(220px,0.7fr)] gap-12 lg:gap-20 items-start w-full text-left">
         <div>
           <FadeInText>
             <p className="text-ink/90 leading-relaxed">
-              I’m a software developer based between Ottawa and Toronto. At Dell
-              I produce and maintain software for radio products used in
-              wireless communication systems. Before that I interned at Amazon,
-              where I built a platform the Ordering Accounting team uses to
-              redrive workflows, and I studied software engineering alongside
-              anatomy and cell biology at McGill.
+              These days I'm at Dell writing the software behind the radios that keep your phone connected. Before that I was at Amazon building tools that let a finance team rescue workflows when they failed. I started at McGill in science, studying anatomy and cell biology, then got pulled into software and picked it up as a co-major. Turns out I like figuring out how systems work whether they are cells or code.
             </p>
           </FadeInText>
 
@@ -67,28 +56,25 @@ export default function About() {
                       onMouseEnter={() => setActive(i)}
                       onFocus={() => setActive(i)}
                       onClick={() => setActive(i)}
-                      className={`w-full text-left py-5 pl-4 border-l-2 transition-colors duration-300 ${
-                        on
-                          ? "border-clay bg-sand/50"
-                          : "border-transparent hover:bg-sand/30"
-                      }`}
+                      className={`w-full text-left py-5 pl-4 border-l-2 transition-colors duration-300 ${on
+                        ? "border-clay bg-sand/50"
+                        : "border-transparent hover:bg-sand/30"
+                        }`}
                     >
                       <span className="flex items-baseline gap-4">
                         <span className="text-[11px] tracking-[0.18em] text-clay">
                           0{i + 1}
                         </span>
                         <span
-                          className={`font-display text-2xl transition-colors ${
-                            on ? "text-ink" : "text-mist"
-                          }`}
+                          className={`font-display text-2xl transition-colors ${on ? "text-ink" : "text-mist"
+                            }`}
                         >
                           {focus.title}
                         </span>
                       </span>
                       <span
-                        className={`grid transition-all duration-300 ${
-                          on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                        }`}
+                        className={`grid transition-all duration-300 ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                          }`}
                       >
                         <span className="overflow-hidden">
                           <span className="block pt-2 pl-9 text-sm leading-relaxed text-mist max-w-xl">
