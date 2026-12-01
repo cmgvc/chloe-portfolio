@@ -1,6 +1,28 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PageLayout from "../PageLayout";
 import FadeInText from "../../components/FadeIn";
+
+const STEP_VIEWPORTS = 1;
+
+function Portrait() {
+  return (
+    <figure className="bg-sand p-3 mx-auto w-full max-w-[13.5rem] sm:max-w-[16rem] md:max-w-[18rem] lg:max-w-none">
+      <div className="relative aspect-[3/4] overflow-hidden">
+        <img
+          src="/images/headshot.png"
+          alt="Chloe Gavrilovic"
+          className="absolute max-w-none"
+          style={{
+            width: "200%",
+            height: "100%",
+            left: "-64.87%",
+            top: "0%",
+          }}
+        />
+      </div>
+    </figure>
+  );
+}
 
 const FOCUSES = [
   {
@@ -23,9 +45,90 @@ const FOCUSES = [
 
 export default function About() {
   const [active, setActive] = useState(0);
+  const [reduce, setReduce] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const sectionRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(0);
+  const pinnedRef = useRef(false);
+
+  const select = (index: number) => {
+    activeRef.current = index;
+    setActive(index);
+  };
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setReduce(media.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || reduce) {
+      if (section) section.style.height = "";
+      if (frameRef.current) {
+        frameRef.current.style.transform = "";
+        delete frameRef.current.dataset.shift;
+      }
+      return;
+    }
+
+    const stepSize = () => Math.round(window.innerHeight * STEP_VIEWPORTS);
+    if (frameRef.current) {
+      frameRef.current.style.transform = "";
+      delete frameRef.current.dataset.shift;
+    }
+
+    const onScroll = () => {
+      const start = section.getBoundingClientRect().top + window.scrollY;
+      const step = stepSize();
+      const scrolled = window.scrollY - start;
+      const runway = step * FOCUSES.length;
+      if (scrolled < 0) {
+        pinnedRef.current = false;
+        if (activeRef.current !== 0) select(0);
+      } else if (scrolled >= runway) {
+        pinnedRef.current = false;
+        if (activeRef.current !== FOCUSES.length - 1) select(FOCUSES.length - 1);
+      } else {
+        pinnedRef.current = true;
+        const index = Math.min(FOCUSES.length - 1, Math.floor(scrolled / step));
+        if (index !== activeRef.current) select(index);
+      }
+    };
+
+    const onResize = () => {
+      section.style.height = `${window.innerHeight + stepSize() * FOCUSES.length}px`;
+      onScroll();
+    };
+
+    onResize();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [reduce]);
 
   return (
-    <PageLayout label="About" title="What I do" divId="about-div" icon={null}>
+    <PageLayout
+      label="About"
+      title="What I do"
+      divId="about-div"
+      icon={null}
+      pin={reduce ? undefined : { sectionRef, frameRef }}
+      after={
+        reduce ? undefined : (
+          <div className="lg:hidden px-6 pb-20">
+            <Portrait />
+          </div>
+        )
+      }
+    >
       <div className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(220px,0.7fr)] gap-12 lg:gap-20 items-start w-full text-left">
         <div>
           <FadeInText>
@@ -41,7 +144,7 @@ export default function About() {
             </p>
           </FadeInText>
 
-          <ul className="mt-10 border-t border-line">
+          <ul className={`${reduce ? "mt-10" : "mt-6"} border-t border-line`}>
             {FOCUSES.map((focus, i) => {
               const on = active === i;
               return (
@@ -53,10 +156,12 @@ export default function About() {
                   <li>
                     <button
                       type="button"
-                      onMouseEnter={() => setActive(i)}
-                      onFocus={() => setActive(i)}
-                      onClick={() => setActive(i)}
-                      className={`w-full text-left py-5 pl-4 border-l-2 transition-colors duration-300 ${on
+                      onMouseEnter={() => {
+                        if (!pinnedRef.current) select(i);
+                      }}
+                      onFocus={() => select(i)}
+                      onClick={() => select(i)}
+                      className={`w-full text-left ${reduce ? "py-5" : "py-3"} pl-4 border-l-2 transition-colors duration-300 ${on
                         ? "border-clay bg-sand/50"
                         : "border-transparent hover:bg-sand/30"
                         }`}
@@ -90,7 +195,7 @@ export default function About() {
           </ul>
 
           <FadeInText delay={0.35}>
-            <dl className="mt-10 grid sm:grid-cols-2 gap-8 text-sm">
+            <dl className={`${reduce ? "mt-10" : "mt-6"} grid sm:grid-cols-2 gap-8 text-sm`}>
               <div>
                 <dt className="text-[11px] uppercase tracking-[0.22em] text-clay">
                   Based
@@ -110,22 +215,11 @@ export default function About() {
           </FadeInText>
         </div>
 
-        <FadeInText delay={0.15} className="lg:sticky lg:top-24 w-full">
-          <figure className="bg-sand p-3 mx-auto w-full max-w-[13.5rem] sm:max-w-[16rem] md:max-w-[18rem] lg:max-w-none">
-            <div className="relative aspect-[3/4] overflow-hidden">
-              <img
-                src="/images/headshot.png"
-                alt="Chloe Gavrilovic"
-                className="absolute max-w-none"
-                style={{
-                  width: "200%",
-                  height: "100%",
-                  left: "-64.87%",
-                  top: "0%",
-                }}
-              />
-            </div>
-          </figure>
+        <FadeInText
+          delay={0.15}
+          className={`${reduce ? "" : "hidden lg:block"} lg:sticky lg:top-24 w-full`}
+        >
+          <Portrait />
         </FadeInText>
       </div>
     </PageLayout>

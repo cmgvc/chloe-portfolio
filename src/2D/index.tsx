@@ -9,6 +9,7 @@ import Projects from "./Homepage/Projects";
 import Journey from "./Homepage/Journey";
 import Contact from "./Homepage/Contact";
 import CellTower from "./Homepage/CellTower";
+import BackToTop from "../components/BackToTop";
 import { ThemeProvider } from "../theme/Theme";
 import Beyond from "./BeyondPage/Beyond";
 import Books from "./BeyondPage/Books";
@@ -71,6 +72,7 @@ export default function Website2D() {
           <Journey />
           <Contact />
           <CellTower />
+          <BackToTop />
         </main>
       ) : (
         <main className="flex flex-col items-center">
