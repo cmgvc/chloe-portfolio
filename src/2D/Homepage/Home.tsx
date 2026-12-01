@@ -29,6 +29,7 @@ export default function Home() {
               alt="Illustration of Chloe at a laptop, with Romeo and Miko, a DJ deck, and bamboo"
               className="ink-print w-full select-none"
             />
+            <span className="ink-print-fill" aria-hidden="true" />
             <Kittens />
           </div>
         </div>

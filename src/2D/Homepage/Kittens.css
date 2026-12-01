@@ -79,9 +79,7 @@
 }
 
 .kitten-pose-lines {
-  background: url("/images/chloe_mat_cats.png") 0 0 / 100% 100% no-repeat;
-  filter: grayscale(1) contrast(1.2) brightness(1.55);
-  mix-blend-mode: screen;
+  background: rgb(var(--ink));
 }
 
 .kitten-pose-sleep .kitten-pose-lines {

@@ -90,8 +90,25 @@ canvas {
 }
 
 html[data-theme="night"] .ink-print {
-  filter: grayscale(1) contrast(1.2) brightness(1.55);
-  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.ink-print-fill {
+  display: none;
+}
+
+html[data-theme="night"] .ink-print-fill {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--ink));
+  pointer-events: none;
+  -webkit-mask-image: url("/images/masks/mat-lines.png?v=1");
+  mask-image: url("/images/masks/mat-lines.png?v=1");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 
 .shelf-row {
