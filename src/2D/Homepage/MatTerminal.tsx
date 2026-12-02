@@ -34,8 +34,8 @@ const DIRS: Dir[] = ["home", "about", "projects", "career", "contact"];
 
 const HELP = [
   "whoami",
-  "cd .   ..   ~   home   about   projects   career   contact",
-  "ls .   ..   projects   career   contact",
+  "cd .   ..   ~",
+  "ls",
   "cat about",
   "clear",
   "tab completes",
@@ -86,18 +86,8 @@ function resolvePath(raw: string, cwd: Dir): Target | null {
     path = path.slice(2);
   }
 
-  const rooted = text.startsWith(".") || text.startsWith("~") || text.includes("/");
   const parts = path.split("/").filter((part) => part.length > 0);
   if (!parts.length) return { kind: "dir", dir };
-
-  if (!rooted && parts.length === 1) {
-    const name = parts[0].toLowerCase();
-    if (name === ".") return { kind: "dir", dir: cwd };
-    if (name === "..") return { kind: "dir", dir: parentOf() };
-    const named = namedDir(name);
-    if (named) return { kind: "dir", dir: named };
-    return null;
-  }
 
   for (let i = 0; i < parts.length; i++) {
     const name = parts[i].toLowerCase();
@@ -113,7 +103,7 @@ function resolvePath(raw: string, cwd: Dir): Target | null {
       continue;
     }
     const named = namedDir(name);
-    if (named && dir === "home") {
+    if (named && childrenOf(dir).includes(named)) {
       dir = named;
       continue;
     }
@@ -168,9 +158,8 @@ function run(raw: string, cwd: Dir): { output: string[]; cwd: Dir; clear?: boole
     if (!arg) return { output: ["cat: missing file"], cwd };
     const target = resolvePath(arg, cwd);
     const aboutFile =
-      arg.trim().toLowerCase() === "about" ||
       target?.kind === "file" ||
-      (target?.kind === "dir" && target.dir === "about" && arg.toLowerCase().includes("about"));
+      (target?.kind === "dir" && target.dir === "about");
     if (aboutFile) return { output: [ABOUT_PARAGRAPHS.join("\n\n")], cwd };
     if (target?.kind === "dir") return { output: [`cat: ${arg}: is a directory`], cwd };
     return { output: [`cat: ${arg}: no such file`], cwd };
@@ -198,7 +187,11 @@ function pathOptions(token: string, cwd: Dir, files: boolean) {
   const rooted = token.startsWith(".") || token.startsWith("~") || token.includes("/");
 
   if (!rooted) {
-    const names = files ? ["about"] : [".", "..", "~", ...DIRS];
+    const names = files
+      ? cwd === "home" || cwd === "about"
+        ? ["about"]
+        : []
+      : [".", "..", "~", ...childrenOf(cwd)];
     return names.filter((name) => name.startsWith(partial));
   }
 
