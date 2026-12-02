@@ -79,9 +79,9 @@
   right: calc(100% + 0.7rem);
   bottom: 62%;
   padding: 0.35rem 0.7rem;
-  border: 1px solid #d9d0c3;
-  background: #f3efe7;
-  color: #241f1b;
+  border: 1px solid rgb(var(--line));
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
   font-size: 1.15rem;

@@ -5,24 +5,24 @@
 @tailwind utilities;
 
 :root {
-    --paper: 243 239 231;
-    --sand: 230 223 210;
+    --paper: 244 232 208;
+    --sand: 230 212 184;
     --ink: 36 31 27;
     --mist: 110 101 92;
     --clay: 140 74 52;
     --sage: 92 106 85;
-    --line: 217 208 195;
+    --line: 214 196 168;
     color-scheme: light;
 }
 
 html[data-theme="night"] {
     --paper: 28 25 22;
     --sand: 42 37 32;
-    --ink: 232 224 214;
-    --mist: 168 156 144;
-    --clay: 196 138 112;
+    --ink: 240 198 166;
+    --mist: 196 164 140;
+    --clay: 212 146 112;
     --sage: 138 154 130;
-    --line: 58 52 46;
+    --line: 68 56 46;
     color-scheme: dark;
 }
 

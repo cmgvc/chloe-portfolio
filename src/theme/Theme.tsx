@@ -41,7 +41,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = night ? "night" : "day";
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", night ? "#1C1916" : "#F3EFE7");
+      ?.setAttribute("content", night ? "#1C1916" : "#F4E8D0");
   }, [night]);
 
   const toggle = () => {
