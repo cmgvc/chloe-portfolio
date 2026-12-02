@@ -4,6 +4,28 @@ import FadeInText from "../../components/FadeIn";
 
 const STEP_VIEWPORTS = 1;
 
+function Facts({ className = "" }: { className?: string }) {
+  return (
+    <dl className={`grid sm:grid-cols-2 gap-8 text-sm ${className}`}>
+      <div>
+        <dt className="text-[11px] uppercase tracking-[0.22em] text-clay">
+          Based
+        </dt>
+        <dd className="mt-2 text-ink">Toronto & Ottawa, Canada</dd>
+      </div>
+      <div>
+        <dt className="text-[11px] uppercase tracking-[0.22em] text-clay">
+          Languages
+        </dt>
+        <dd className="mt-2 text-ink leading-relaxed">
+          English and French.
+          Studying Spanish and Japanese.
+        </dd>
+      </div>
+    </dl>
+  );
+}
+
 function Portrait() {
   return (
     <figure className="bg-sand p-3 mx-auto w-full max-w-[13.5rem] sm:max-w-[16rem] md:max-w-[18rem] lg:max-w-none">
@@ -26,25 +48,25 @@ function Portrait() {
 
 export const ABOUT_PARAGRAPHS = [
   "These days I'm at Dell writing the software behind the radios that keep your phone connected. Before that I was at Amazon building tools that let a finance team rescue workflows when they failed. I started at McGill in science, studying anatomy and cell biology, then got pulled into software and picked it up as a co-major. Turns out I like figuring out how systems work whether they are cells or code.",
-  "Outside of that I mix music, swim, practice yoga, and read more than is reasonable.",
+  "Outside of work I have an admittedly niche lineup: karate, soccer, ballroom dancing, herbalism and a lot of reading. I'm also always falling down some new rabbit hole which is right now fencing and wilderness survival skills.",
 ];
 
 const FOCUSES = [
   {
-    title: "Backend engineering",
-    body: "APIs, data, and the parts of a system that have to stay correct once people depend on them.",
-  },
-  {
-    title: "AI engineering",
-    body: "Models inside a product: the software around them, and a check on what they return.",
+    title: "Backend and distributed systems",
+    body: "Application code for radio products used in wireless networks, and before that, an event-driven AWS platform an Amazon team uses to redrive failed workflows.",
   },
   {
     title: "Embedded engineering",
-    body: "Software close to hardware: drivers, services, and radio systems that have to stay reliable.",
+    body: "Drivers and software for radio products used in wireless networks, plus a lot of debugging on the Linux side.",
+  },
+  {
+    title: "AI engineering",
+    body: "AI that does actual work. I built a system that triages thousands of nightly test logs and opens the Jira tickets on its own.",
   },
   {
     title: "Cybersecurity",
-    body: "Who can reach a system, what they can touch, and how to tell when something is wrong.",
+    body: "A personal interest I'm digging into right now through a cybersecurity course, especially access, permissions, and spotting when something's off.",
   },
 ];
 
@@ -141,8 +163,11 @@ export default function About() {
       pin={reduce ? undefined : { sectionRef, frameRef }}
       after={
         reduce ? undefined : (
-          <div className="lg:hidden px-6 pt-8">
-            <Portrait />
+          <div className="lg:hidden px-6 pt-10">
+            <Facts />
+            <div className="pt-10">
+              <Portrait />
+            </div>
           </div>
         )
       }
@@ -207,24 +232,11 @@ export default function About() {
             })}
           </ul>
 
-          <FadeInText delay={0.35}>
-            <dl className={`${reduce ? "mt-10" : "mt-6"} grid sm:grid-cols-2 gap-8 text-sm`}>
-              <div>
-                <dt className="text-[11px] uppercase tracking-[0.22em] text-clay">
-                  Based
-                </dt>
-                <dd className="mt-2 text-ink">Ottawa & Toronto, Canada</dd>
-              </div>
-              <div>
-                <dt className="text-[11px] uppercase tracking-[0.22em] text-clay">
-                  Languages
-                </dt>
-                <dd className="mt-2 text-ink leading-relaxed">
-                  English and French. Comfortable getting around in Spanish.
-                  Studying Korean and Japanese.
-                </dd>
-              </div>
-            </dl>
+          <FadeInText
+            delay={0.35}
+            className={reduce ? undefined : "max-lg:hidden"}
+          >
+            <Facts className={reduce ? "mt-10" : "mt-6"} />
           </FadeInText>
         </div>
 
